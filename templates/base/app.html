@@ -1,0 +1,22 @@
+{% extends "base/minimal.html" %}
+{% block body %}
+<div class="app-shell">
+  <header class="app-topbar d-lg-none">
+    <button class="btn btn-icon" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Open navigation">
+      <i class="bi bi-list" aria-hidden="true"></i>
+    </button>
+    <a class="brand" href="{% url 'dashboard:home' %}"><i class="bi bi-book-half" aria-hidden="true"></i> {{ library_name }}</a>
+  </header>
+  {% include "components/_sidebar.html" %}
+  <main id="main" class="app-main" tabindex="-1">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">{% block page_title %}{% endblock %}</h1>
+        {% block page_subtitle %}{% endblock %}
+      </div>
+      <div class="page-actions">{% block page_actions %}{% endblock %}</div>
+    </div>
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% endblock %}

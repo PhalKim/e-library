@@ -1,0 +1,102 @@
+/*
+ * e-Library design tokens.
+ * Palette rationale and WCAG 2.2 AA contrast results: docs/architecture/design-system.md
+ */
+:root {
+  /* Brand */
+  --lib-primary: #1f4e5f;          /* library ink: deep teal-blue */
+  --lib-primary-hover: #183f4d;
+  --lib-primary-active: #12313c;
+  --lib-primary-subtle: #e3eef1;
+  --lib-secondary: #6b4e3d;        /* bound leather */
+  --lib-accent: #b8862b;           /* brass reading lamp: decoration and focus only */
+  --lib-accent-text: #7a5512;      /* accent hue dark enough for text */
+
+  /* Surfaces */
+  --lib-page-bg: #f6f3ec;          /* warm paper */
+  --lib-surface: #ffffff;
+  --lib-sidebar: #15323c;
+  --lib-sidebar-text: #e4eef0;
+  --lib-sidebar-muted: #a9c1c7;
+  --lib-sidebar-hover: #1d4250;
+  --lib-sidebar-active: #24505f;
+
+  /* Text and lines */
+  --lib-text: #1f2a2e;
+  --lib-text-muted: #55636a;
+  --lib-border: #d6cfc1;           /* decorative dividers */
+  --lib-border-strong: #8c8473;    /* form controls: 3:1 against surfaces */
+
+  /* Status */
+  --lib-success: #2d6a3e;
+  --lib-success-subtle: #e4f1e7;
+  --lib-warning: #8a5a00;
+  --lib-warning-subtle: #fbf0d9;
+  --lib-danger: #a3312b;
+  --lib-danger-subtle: #f8e4e2;
+  --lib-info: #1c5d8a;
+  --lib-info-subtle: #e1edf6;
+
+  /* States */
+  --lib-disabled-bg: #e7e3da;
+  --lib-disabled-text: #7b858a;
+  --lib-focus-color: var(--lib-primary);   /* 8.2:1 on paper, 9.1:1 on white */
+  --lib-focus-color-dark: var(--lib-accent); /* 4.2:1 on the sidebar */
+
+  /* Shape and rhythm */
+  --lib-radius-sm: 0.375rem;
+  --lib-radius: 0.625rem;
+  --lib-radius-lg: 1rem;
+  --lib-shadow-sm: 0 1px 2px rgba(21, 50, 60, 0.08);
+  --lib-shadow: 0 4px 14px rgba(21, 50, 60, 0.1);
+  --lib-space-1: 0.25rem;
+  --lib-space-2: 0.5rem;
+  --lib-space-3: 1rem;
+  --lib-space-4: 1.5rem;
+  --lib-space-5: 2.5rem;
+  --lib-sidebar-width: 16rem;
+
+  /* Typography: system fonts, no third-party font requests */
+  --lib-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --lib-font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+
+  /* Map tokens onto Bootstrap 5.3 */
+  --bs-body-font-family: var(--lib-font-sans);
+  --bs-body-bg: var(--lib-page-bg);
+  --bs-body-color: var(--lib-text);
+  --bs-secondary-color: var(--lib-text-muted);
+  --bs-border-color: var(--lib-border);
+  --bs-border-radius: var(--lib-radius);
+  --bs-border-radius-sm: var(--lib-radius-sm);
+  --bs-border-radius-lg: var(--lib-radius-lg);
+  --bs-primary: var(--lib-primary);
+  --bs-primary-rgb: 31, 78, 95;
+  --bs-primary-text-emphasis: var(--lib-primary);
+  --bs-primary-bg-subtle: var(--lib-primary-subtle);
+  --bs-secondary: var(--lib-secondary);
+  --bs-secondary-rgb: 107, 78, 61;
+  --bs-success: var(--lib-success);
+  --bs-success-rgb: 45, 106, 62;
+  --bs-success-text-emphasis: var(--lib-success);
+  --bs-success-bg-subtle: var(--lib-success-subtle);
+  --bs-warning: var(--lib-warning);
+  --bs-warning-rgb: 138, 90, 0;
+  --bs-warning-text-emphasis: var(--lib-warning);
+  --bs-warning-bg-subtle: var(--lib-warning-subtle);
+  --bs-danger: var(--lib-danger);
+  --bs-danger-rgb: 163, 49, 43;
+  --bs-danger-text-emphasis: var(--lib-danger);
+  --bs-danger-bg-subtle: var(--lib-danger-subtle);
+  --bs-info: var(--lib-info);
+  --bs-info-rgb: 28, 93, 138;
+  --bs-info-text-emphasis: var(--lib-info);
+  --bs-info-bg-subtle: var(--lib-info-subtle);
+  --bs-link-color: var(--lib-primary);
+  --bs-link-color-rgb: 31, 78, 95;
+  --bs-link-hover-color: var(--lib-primary-active);
+  --bs-link-hover-color-rgb: 18, 49, 60;
+  --bs-form-invalid-color: var(--lib-danger);
+  --bs-form-invalid-border-color: var(--lib-danger);
+  --bs-form-valid-color: var(--lib-success);
+  --bs-form-valid-border-color: var(--lib-success);
+}
