@@ -1,0 +1,4 @@
+This is an Amp-ready project starter and governance package, not a completed LMS.
+Open this folder in your Git repository, start Amp, and paste AMP_INITIAL_PROMPT.md.
+Amp must inspect the repo/GitHub access and plan Phase 1 before implementation.
+Production deployment and Cloudflare DNS changes require explicit human approval.

@@ -1,0 +1,17 @@
+services:
+  web:
+    build: .
+    container_name: library_management_web
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - .:/app
+      - library_data:/app/data
+      - library_media:/app/media
+    restart: unless-stopped
+
+volumes:
+  library_data:
+  library_media:
