@@ -54,7 +54,7 @@ Production requirements:
 - `CSRF_TRUSTED_ORIGINS` includes `https://e-library.phalkim.site`.
 - `SECURE_SSL_REDIRECT=True` when HTTPS is correctly terminated.
 - Secure session and CSRF cookies.
-- Correct proxy HTTPS headers, configured only for the trusted proxy.
+- Correct proxy HTTPS headers, configured only for the trusted proxy. The proxy must overwrite (not append to or pass through) `X-Forwarded-Proto` before setting `DJANGO_TRUST_PROXY_SSL_HEADER=True`.
 - Static files collected and served using an approved static-file strategy.
 - Media uploads stored persistently and protected from executable content.
 - Health check, structured logs, and restart policy.

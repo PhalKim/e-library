@@ -1,0 +1,55 @@
+{% extends "base/app.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Welcome, {{ user.first_name|default:user.username }}{% endblock %}
+{% block page_subtitle %}<p class="page-subtitle">You are signed in as <span class="badge badge-role">{{ user.get_role_display }}</span></p>{% endblock %}
+{% block content %}
+<section aria-labelledby="start-heading" class="mb-4">
+  <h2 id="start-heading" class="section-title">Get started</h2>
+  <div class="row g-3">
+    <div class="col-md-6 col-xl-4">
+      <a class="card action-card h-100" href="{% url 'accounts:profile' %}">
+        <div class="card-body">
+          <span class="action-icon"><i class="bi bi-person-circle" aria-hidden="true"></i></span>
+          <h3 class="h6 mb-1">Review your profile</h3>
+          <p class="text-muted small mb-0">Check your name, email, and role.</p>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-6 col-xl-4">
+      <a class="card action-card h-100" href="{% url 'accounts:password_change' %}">
+        <div class="card-body">
+          <span class="action-icon"><i class="bi bi-key" aria-hidden="true"></i></span>
+          <h3 class="h6 mb-1">Change your password</h3>
+          <p class="text-muted small mb-0">Use at least 10 characters that are hard to guess.</p>
+        </div>
+      </a>
+    </div>
+    {% if user.is_staff %}
+    <div class="col-md-6 col-xl-4">
+      <a class="card action-card h-100" href="{% url 'admin:index' %}">
+        <div class="card-body">
+          <span class="action-icon"><i class="bi bi-people" aria-hidden="true"></i></span>
+          <h3 class="h6 mb-1">Manage staff and member accounts</h3>
+          <p class="text-muted small mb-0">Create accounts and assign roles in Administration.</p>
+        </div>
+      </a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% if user.is_library_staff %}
+<section aria-labelledby="next-heading">
+  <h2 id="next-heading" class="section-title">Coming next</h2>
+  <div class="card">
+    <div class="card-body empty-state">
+      <i class="bi bi-bookshelf" aria-hidden="true"></i>
+      <div>
+        <p class="fw-semibold mb-1">The catalog is empty for now</p>
+        <p class="text-muted mb-0">Books, physical copies, authors, publishers, categories, members, and shelves arrive in the next phase, followed by borrowing, returns, reservations, and fines.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

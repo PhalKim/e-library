@@ -1,0 +1,18 @@
+{% extends "base/app.html" %}
+{% block title %}My profile{% endblock %}
+{% block page_title %}My profile{% endblock %}
+{% block page_actions %}<a class="btn btn-outline-primary" href="{% url 'accounts:password_change' %}"><i class="bi bi-key" aria-hidden="true"></i> Change password</a>{% endblock %}
+{% block content %}
+<div class="card form-card">
+  <div class="card-body">
+    <dl class="detail-list">
+      <dt>Username</dt><dd>{{ user.username }}</dd>
+      <dt>Name</dt><dd>{{ user.get_full_name|default:"Not set" }}</dd>
+      <dt>Email</dt><dd>{{ user.email|default:"Not set" }}</dd>
+      <dt>Role</dt><dd><span class="badge badge-role">{{ user.get_role_display }}</span></dd>
+      <dt>Member since</dt><dd>{{ user.date_joined|date:"j F Y" }}</dd>
+      <dt>Last sign-in</dt><dd>{{ user.last_login|date:"j F Y, H:i"|default:"First visit" }}</dd>
+    </dl>
+  </div>
+</div>
+{% endblock %}
